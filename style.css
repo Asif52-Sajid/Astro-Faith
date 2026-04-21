@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&display=swap');
+
+body {
+    font-family: 'Crimson Text', serif;
+}
+
+:root {
+  --page-bg: #020202;
+  --blood-red: #660000;
+  --bright-blood: #b30000;
+  --bone: #d1d1ca;
+  --obsidian: #0a0a0a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--page-bg);
+  color: var(--bone);
+  font-family: 'Crimson Text', serif; /* Use a classic serif */
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Cinematic Overlays */
+.vignette {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle, transparent 30%, black 90%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mist {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+  opacity: 0.;
+  pointer-events: none;
+  z-index: 2;
+  animation: drift 20s linear infinite;
+}
+
+/* Hero Section */
+.hero-card {
+  position: relative;
+  padding: 100px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--blood-red);
+}
+
+.blood-moon {
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, var(--bright-blood) 0%, var(--blood-red) 70%, black 100%);
+  border-radius: 50%;
+  margin: 0 auto 40px;
+  box-shadow: 0 0 80px var(--blood-red);
+  animation: pulse 5s ease-in-out infinite;
+}
+
+.content h1 {
+  font-size: clamp(3rem, 10vw, 5rem);
+  color: var(--blood-red);
+  text-transform: uppercase;
+  letter-spacing: 10px;
+  filter: blur(0.5px);
+}
+
+.sub-text {
+  color: white;
+  letter-spacing: 2px;
+  font-style: italic;
+}
+
+/* Grid & Cards */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 40px;
+  z-index: 10;
+  position: relative;
+}
+
+.zodiac-card {
+  background: var(--obsidian);
+  border: 1px solid #1a1a1a;
+  padding: 30px;
+  text-align: center;
+  transition: 0.4s;
+  cursor: crosshair;
+}
+
+.zodiac-card:hover {
+  background: #110000;
+  border-color: var(--blood-red);
+  transform: translateY(-5px);
+}
+
+.sign-name {
+  color: #ffffff;        
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  position: relative;  
+  z-index: 10;
+}
+
+.read-btn {
+  background: transparent;
+  border: 1px solid var(--blood-red);
+  color: var(--blood-red);
+  padding: 10px 20px;
+  margin-top: 20px;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  transition: 0.3s;
+}
+
+.read-btn:hover {
+  background: var(--blood-red);
+  color: white;
+  box-shadow: 0 0 15px var(--blood-red);
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 100px var(--bright-blood); }
+}
+
+@keyframes drift {
+  from { background-position: 0 0; }
+  to { background-position: 500px 500px; }
+}
+
+/* Pop-up / Modal */
+.modal-content {
+  background: #000;
+  border: 1px solid var(--bright-blood);
+  padding: 40px;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: 0 0 100px #300;
+}
